@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.local
+.claude/
+.sixth/
+initial.md
+AGENTS.md
+bun.lock
