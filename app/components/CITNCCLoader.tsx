@@ -119,8 +119,18 @@ export default function CITNCCLoader({ onComplete }: LoaderProps) {
               }}
             />
 
+            <motion.div
+              className="flex items-center gap-4 mt-16"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 }}
+            >
+              <img src="/cit-logo.png" alt="CIT" className="w-10 h-10 object-contain" />
+              <img src="/ncc-logo-.png" alt="NCC" className="w-10 h-10 object-contain" />
+            </motion.div>
+
             <motion.h1
-              className="mt-16 text-6xl font-black tracking-wider"
+              className="text-6xl font-black tracking-wider"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1 }}
