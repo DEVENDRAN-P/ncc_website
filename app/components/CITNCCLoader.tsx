@@ -65,7 +65,7 @@ export default function CITNCCLoader({ onComplete }: LoaderProps) {
               <motion.img
                 src="/cit-logo.png"
                 alt="CIT Logo"
-                className="w-40 h-40 object-contain drop-shadow-2xl"
+                className="w-48 h-48 object-contain drop-shadow-2xl"
                 initial={{ x: -300, rotateY: -45, opacity: 0 }}
                 animate={{
                   x: 0,
@@ -81,7 +81,7 @@ export default function CITNCCLoader({ onComplete }: LoaderProps) {
               <motion.img
                 src="/ncc-logo-.png"
                 alt="NCC Logo"
-                className="w-40 h-40 object-contain drop-shadow-2xl"
+                className="w-48 h-48 object-contain drop-shadow-2xl"
                 initial={{ x: 300, rotateY: 45, opacity: 0 }}
                 animate={{
                   x: 0,
@@ -120,7 +120,7 @@ export default function CITNCCLoader({ onComplete }: LoaderProps) {
             />
 
             <motion.div
-              className="flex items-center gap-4 mt-16"
+              className="flex items-center gap-4 mt-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
