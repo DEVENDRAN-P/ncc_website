@@ -31,17 +31,17 @@ export default function AlumniSection() {
   });
 
   return (
-    <section id="alumni" className="py-20 bg-[#F5F7FA]">
+    <section id="alumni" className="section-padding bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <p className="text-[#D62828] text-xs font-bold tracking-widest uppercase mb-2">Alumni Network</p>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#0A2342] mb-3">Our Distinguished Alumni</h2>
+          <p className="text-[#D32F2F] text-xs font-bold tracking-widest uppercase mb-2">Alumni Network</p>
+          <h2 className="text-3xl sm:text-4xl font-black text-[#0B2E59] mb-3">Our Distinguished Alumni</h2>
           <div className="flex justify-center gap-2 items-center mb-4">
-            <div className="h-px w-16 bg-[#F4B400]" />
-            <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-            <div className="h-px w-16 bg-[#F4B400]" />
+            <div className="h-px w-16 bg-[#D4A017]/30" />
+            <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+            <div className="h-px w-16 bg-[#D4A017]/30" />
           </div>
-          <p className="text-[#0A2342]/60 max-w-xl mx-auto text-sm">
+          <p className="text-[#0B2E59]/60 max-w-xl mx-auto text-sm">
             A community of former cadets connected by shared values of discipline, service, and pride.
           </p>
         </div>
@@ -49,16 +49,16 @@ export default function AlumniSection() {
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3 mb-8 max-w-2xl mx-auto">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0A2342]/40" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B2E59]/40" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search alumni..."
-              className="pl-9 bg-white border-[#0A2342]/15 focus:border-[#F4B400]"
+              className="pl-9 bg-white border-gray-200 focus:border-[#D4A017]"
             />
           </div>
           <Select value={dept} onValueChange={setDept}>
-            <SelectTrigger className="w-full sm:w-44 bg-white border-[#0A2342]/15">
+            <SelectTrigger className="w-full sm:w-44 bg-white border-[#0B2E59]/15">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -66,7 +66,7 @@ export default function AlumniSection() {
             </SelectContent>
           </Select>
           <Select value={batch} onValueChange={setBatch}>
-            <SelectTrigger className="w-full sm:w-32 bg-white border-[#0A2342]/15">
+            <SelectTrigger className="w-full sm:w-32 bg-white border-[#0B2E59]/15">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -77,27 +77,27 @@ export default function AlumniSection() {
 
         {/* Grid */}
         {filtered.length === 0 ? (
-          <div className="text-center py-16 text-[#0A2342]/40">No alumni found matching your filters.</div>
+          <div className="text-center py-16 text-[#0B2E59]/40">No alumni found matching your filters.</div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {filtered.map((a) => (
               <div
                 key={a.name}
-                className="bg-white rounded-2xl p-5 shadow-sm border border-[#0A2342]/8 hover:shadow-lg hover:border-[#F4B400]/40 hover:-translate-y-1 transition-all duration-200"
+                className="card p-5 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-12 h-12 rounded-full bg-[#0A2342] flex items-center justify-center text-2xl flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#0B2E59] flex items-center justify-center text-2xl flex-shrink-0">
                     {a.emoji}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[#0A2342] font-bold text-sm truncate">{a.name}</p>
-                    <p className="text-[#0A2342]/50 text-xs">{a.dept} · {a.batch}</p>
+                    <p className="text-[#0B2E59] font-bold text-sm truncate">{a.name}</p>
+                    <p className="text-[#0B2E59]/50 text-xs">{a.dept} · {a.batch}</p>
                   </div>
                 </div>
-                <p className="text-[#0A2342]/80 text-xs font-semibold mb-1">{a.role}</p>
-                <div className="flex items-start gap-1.5 mt-2 pt-2 border-t border-[#0A2342]/8">
-                  <span className="text-[#F4B400] text-xs">🏅</span>
-                  <p className="text-[#0A2342]/60 text-xs leading-relaxed">{a.achievement}</p>
+                <p className="text-[#0B2E59]/80 text-xs font-semibold mb-1">{a.role}</p>
+                <div className="flex items-start gap-1.5 mt-2 pt-2 border-t border-[#0B2E59]/8">
+                  <span className="text-[#D4A017] text-xs">🏅</span>
+                  <p className="text-[#0B2E59]/60 text-xs leading-relaxed">{a.achievement}</p>
                 </div>
               </div>
             ))}

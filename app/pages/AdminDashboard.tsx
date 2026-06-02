@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Shield, LogOut, Users, MessageSquare, UserPlus, Trash2, Check, X, Loader2, LayoutDashboard, FileText } from 'lucide-react';
+import { LogOut, Users, MessageSquare, UserPlus, Trash2, Check, X, Loader2, LayoutDashboard, FileText } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/app/context/AuthContext';
 import {
@@ -84,8 +84,8 @@ export default function AdminDashboard() {
   };
 
   const stats: StatCard[] = [
-    { label: 'Cadet Registrations', value: cadets.length, icon: <Users className="w-5 h-5" />, color: '#F4B400' },
-    { label: 'Contact Messages', value: contacts.length, icon: <MessageSquare className="w-5 h-5" />, color: '#D62828' },
+    { label: 'Cadet Registrations', value: cadets.length, icon: <Users className="w-5 h-5" />, color: '#D4A017' },
+    { label: 'Contact Messages', value: contacts.length, icon: <MessageSquare className="w-5 h-5" />, color: '#D32F2F' },
     { label: 'Alumni Registrations', value: alumniRegs.length, icon: <UserPlus className="w-5 h-5" />, color: '#2d5a27' },
     { label: 'Pending Approvals', value: [...cadets, ...alumniRegs].filter((r) => r.status === 'pending').length, icon: <FileText className="w-5 h-5" />, color: '#5b3fa6' },
   ];
@@ -97,13 +97,18 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA]">
+    <div className="min-h-screen bg-[#F8FAFC]">
       {/* Header */}
-      <header className="bg-[#0A2342] border-b border-white/10 sticky top-0 z-40">
+      <header className="bg-[#0B2E59] border-b border-white/10 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#F4B400] flex items-center justify-center">
-              <Shield className="w-4 h-4 text-[#0A2342]" />
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-full flex items-center justify-center overflow-hidden">
+                <img src="/cit-logo.png" alt="CIT" className="w-6 h-6 object-contain" />
+              </div>
+              <div className="w-7 h-7 rounded-full flex items-center justify-center overflow-hidden">
+                <img src="/ncc-logo-.png" alt="NCC" className="w-6 h-6 object-contain" />
+              </div>
             </div>
             <div>
               <h1 className="text-white font-bold text-sm">Admin Dashboard</h1>
@@ -134,7 +139,7 @@ export default function AdminDashboard() {
           {stats.map((s) => (
             <div
               key={s.label}
-              className="bg-white rounded-2xl p-5 shadow-sm border border-[#0A2342]/8 flex items-center gap-4"
+              className="bg-white rounded-2xl p-5 shadow-sm border border-[#0B2E59]/8 flex items-center gap-4"
             >
               <div
                 className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -143,8 +148,8 @@ export default function AdminDashboard() {
                 {s.icon}
               </div>
               <div>
-                <p className="text-2xl font-black text-[#0A2342]">{s.value}</p>
-                <p className="text-[#0A2342]/50 text-xs">{s.label}</p>
+                <p className="text-2xl font-black text-[#0B2E59]">{s.value}</p>
+                <p className="text-[#0B2E59]/50 text-xs">{s.label}</p>
               </div>
             </div>
           ))}
@@ -158,13 +163,13 @@ export default function AdminDashboard() {
               onClick={() => setTab(t.key)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
                 tab === t.key
-                  ? 'bg-[#0A2342] text-white shadow-md'
-                  : 'bg-white text-[#0A2342]/70 hover:bg-[#0A2342]/5 border border-[#0A2342]/10'
+                  ? 'bg-[#0B2E59] text-white shadow-md'
+                  : 'bg-white text-[#0B2E59]/70 hover:bg-[#0B2E59]/5 border border-[#0B2E59]/10'
               }`}
             >
               {t.icon}
               {t.label}
-              <span className={`text-xs px-1.5 py-0.5 rounded-full ${tab === t.key ? 'bg-white/20 text-white' : 'bg-[#0A2342]/10 text-[#0A2342]/60'}`}>
+              <span className={`text-xs px-1.5 py-0.5 rounded-full ${tab === t.key ? 'bg-white/20 text-white' : 'bg-[#0B2E59]/10 text-[#0B2E59]/60'}`}>
                 {t.count}
               </span>
             </button>
@@ -172,10 +177,10 @@ export default function AdminDashboard() {
         </div>
 
         {/* Content */}
-        <div className="bg-white rounded-3xl shadow-sm border border-[#0A2342]/8 overflow-hidden">
+        <div className="bg-white rounded-3xl shadow-sm border border-[#0B2E59]/8 overflow-hidden">
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 text-[#F4B400] animate-spin" />
+              <Loader2 className="w-8 h-8 text-[#D4A017] animate-spin" />
             </div>
           ) : tab === 'cadets' ? (
             <Table
@@ -242,7 +247,7 @@ function Table({
 }) {
   if (rows.length === 0) {
     return (
-      <div className="text-center py-16 text-[#0A2342]/40 text-sm">
+      <div className="text-center py-16 text-[#0B2E59]/40 text-sm">
         <LayoutDashboard className="w-10 h-10 mx-auto mb-3 opacity-30" />
         No records found.
       </div>
@@ -253,9 +258,9 @@ function Table({
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-[#0A2342]/8 bg-[#0A2342]/5">
+          <tr className="border-b border-[#0B2E59]/8 bg-[#0B2E59]/5">
             {headers.map((h) => (
-              <th key={h} className="text-left px-4 py-3 text-[#0A2342]/50 text-xs font-bold uppercase tracking-wider">
+              <th key={h} className="text-left px-4 py-3 text-[#0B2E59]/50 text-xs font-bold uppercase tracking-wider">
                 {h}
               </th>
             ))}
@@ -263,16 +268,16 @@ function Table({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.id} className="border-b border-[#0A2342]/5 hover:bg-[#0A2342]/5 transition-colors">
+            <tr key={row.id} className="border-b border-[#0B2E59]/5 hover:bg-[#0B2E59]/5 transition-colors">
               {row.cells.map((cell, i) => (
-                <td key={i} className="px-4 py-3 text-[#0A2342]/80">
+                <td key={i} className="px-4 py-3 text-[#0B2E59]/80">
                   {i === row.cells.length - 2 && cell ? (
                     <span
                       className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
                         cell === 'approved' ? 'bg-green-100 text-green-700' :
                         cell === 'rejected' ? 'bg-red-100 text-red-700' :
                         cell === 'pending' ? 'bg-yellow-100 text-yellow-700' :
-                        'bg-[#0A2342]/10 text-[#0A2342]/60'
+                        'bg-[#0B2E59]/10 text-[#0B2E59]/60'
                       }`}
                     >
                       {cell}
@@ -305,7 +310,7 @@ function Table({
                   <button
                     onClick={() => onDelete(collection, row.id)}
                     disabled={deleting === row.id}
-                    className="p-1.5 rounded-lg bg-[#0A2342]/10 text-[#0A2342]/50 hover:bg-red-100 hover:text-red-600 transition-colors disabled:opacity-50"
+                    className="p-1.5 rounded-lg bg-[#0B2E59]/10 text-[#0B2E59]/50 hover:bg-red-100 hover:text-red-600 transition-colors disabled:opacity-50"
                     title="Delete"
                   >
                     {deleting === row.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}

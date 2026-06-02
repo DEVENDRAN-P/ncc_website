@@ -10,17 +10,17 @@ export default function ContactPage() {
   return (
     <>
       {/* Officer Details */}
-      <section className="py-20 bg-gradient-to-br from-[#0A2342] via-[#0d2e54] to-[#1a3a6b] pt-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-padding bg-[#F8FAFC] pt-32">
+        <div className="section-container">
           <div className="text-center mb-12">
-            <p className="text-[#F4B400] text-xs font-bold tracking-widest uppercase mb-2">Our Team</p>
-            <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">NCC Officers</h2>
-            <div className="flex justify-center gap-2 items-center mb-4">
-              <div className="h-px w-16 bg-[#F4B400]" />
-              <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-              <div className="h-px w-16 bg-[#F4B400]" />
+            <p className="section-label">Our Team</p>
+            <h2 className="section-title">NCC Officers</h2>
+            <div className="flex justify-center items-center gap-2 mb-4">
+              <div className="h-px w-16 bg-[#D4A017]/30" />
+              <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+              <div className="h-px w-16 bg-[#D4A017]/30" />
             </div>
-            <p className="text-white/60 max-w-xl mx-auto text-sm">
+            <p className="section-subtitle">
               Dedicated officers and staff guiding CIT NCC cadets towards excellence.
             </p>
           </div>
@@ -29,16 +29,16 @@ export default function ContactPage() {
             {OFFICERS.map((o) => (
               <div
                 key={o.name}
-                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:border-[#F4B400]/40 hover:-translate-y-1 transition-all duration-200"
+                className="card p-6 border border-gray-100 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
               >
-                <div className="w-14 h-14 rounded-full bg-[#F4B400]/20 flex items-center justify-center text-2xl mb-4 mx-auto">
-                  <span className="text-[#F4B400] font-black text-xl">{o.name.charAt(0)}</span>
+                <div className="w-14 h-14 rounded-full bg-[#D4A017]/10 flex items-center justify-center text-2xl mb-4 mx-auto">
+                  <span className="text-[#D4A017] font-black text-xl">{o.name.charAt(0)}</span>
                 </div>
-                <h3 className="text-white font-bold text-base text-center">{o.name}</h3>
-                <p className="text-[#F4B400] text-xs font-semibold text-center mb-4">{o.role}</p>
-                <div className="space-y-2 text-sm text-white/60 text-center">
+                <h3 className="text-[#0B2E59] font-bold text-base text-center">{o.name}</h3>
+                <p className="text-[#D4A017] text-xs font-semibold text-center mb-4">{o.role}</p>
+                <div className="space-y-2 text-sm text-[#6B7280] text-center">
                   <p>{o.phone}</p>
-                  <p className="text-white/80">{o.email}</p>
+                  <p className="text-[#0B2E59]/80">{o.email}</p>
                 </div>
               </div>
             ))}

@@ -1,12 +1,10 @@
-import { Shield } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 const UNITS = [
   {
     name: 'Army Wing',
     emoji: '🪖',
-    color: '#2d5a27',
-    gradient: 'from-[#2d5a27] to-[#1a3a18]',
+    color: '#0B2E59',
     code: '1 TN BN NCC',
     items: [
       { label: 'Training',  value: 'Drill, weapon handling, field craft' },
@@ -30,7 +28,7 @@ function UnitCard({ unit, delay }: { unit: typeof UNITS[0]; delay: number }) {
   return (
     <div
       ref={ref}
-      className="rounded-2xl overflow-hidden shadow-xl border border-white/5 transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl"
+      className="rounded-2xl overflow-hidden shadow-lg border border-gray-100 transition-all duration-700 hover:-translate-y-2 hover:shadow-xl"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? 'translateY(0)' : 'translateY(40px)',
@@ -39,7 +37,7 @@ function UnitCard({ unit, delay }: { unit: typeof UNITS[0]; delay: number }) {
       }}
     >
       {/* Header */}
-      <div className={`bg-gradient-to-br ${unit.gradient} p-6 relative overflow-hidden`}>
+      <div className="bg-[#0B2E59] p-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-24 h-24 opacity-10 text-8xl flex items-center justify-center">{unit.emoji}</div>
         <span className="text-5xl mb-3 block">{unit.emoji}</span>
         <h3 className="text-white text-xl font-black">{unit.name}</h3>
@@ -47,7 +45,7 @@ function UnitCard({ unit, delay }: { unit: typeof UNITS[0]; delay: number }) {
       </div>
 
       {/* Body */}
-      <div className="bg-[#0d1b2e] p-5 space-y-3">
+      <div className="bg-white p-5 space-y-3">
         {unit.items.map((item) => (
           <div key={item.label} className="flex gap-3">
             <div
@@ -55,8 +53,8 @@ function UnitCard({ unit, delay }: { unit: typeof UNITS[0]; delay: number }) {
               style={{ background: unit.color }}
             />
             <div>
-              <span className="text-white/40 text-xs uppercase tracking-wider">{item.label}</span>
-              <p className="text-white/90 text-sm mt-0.5">{item.value}</p>
+              <span className="text-[#6B7280] text-xs uppercase tracking-wider">{item.label}</span>
+              <p className="text-[#1F2937] text-sm mt-0.5">{item.value}</p>
             </div>
           </div>
         ))}
@@ -73,17 +71,17 @@ function UnitCard({ unit, delay }: { unit: typeof UNITS[0]; delay: number }) {
 
 export default function UnitsSection() {
   return (
-    <section id="units" className="py-20 bg-[#0A2342]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="units" className="section-padding bg-white">
+      <div className="section-container">
         <div className="text-center mb-12">
-          <p className="text-[#F4B400] text-xs font-bold tracking-widest uppercase mb-2">Wings</p>
-          <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">NCC Units</h2>
-          <div className="flex justify-center gap-2 items-center mb-4">
-            <div className="h-px w-16 bg-[#F4B400]" />
-            <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-            <div className="h-px w-16 bg-[#F4B400]" />
+          <p className="section-label">Wings</p>
+          <h2 className="section-title">NCC Units</h2>
+          <div className="flex justify-center items-center gap-2 mb-4">
+            <div className="h-px w-16 bg-[#D4A017]/30" />
+            <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+            <div className="h-px w-16 bg-[#D4A017]/30" />
           </div>
-          <p className="text-white/60 max-w-xl mx-auto text-sm">
+          <p className="section-subtitle">
             CIT NCC operates the Army Wing under the Tamil Nadu NCC Directorate, offering comprehensive training programs for every aspiring cadet.
           </p>
         </div>

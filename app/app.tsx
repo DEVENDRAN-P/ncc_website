@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import '@/index.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
@@ -15,9 +17,16 @@ import JoinSection from '@/app/components/JoinSection';
 import LoginPage from '@/app/pages/LoginPage';
 import AdminDashboard from '@/app/pages/AdminDashboard';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+}
+
 function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#F5F7FA]">
+    <div className="min-h-screen bg-white">
+      <ScrollToTop />
       <Navbar />
       {children}
       <FooterSection />
@@ -68,7 +77,7 @@ export default function App() {
           element={
             <ProtectedRoute allowedRoles={['admin', 'officer', 'cadet']}>
               <div className="pt-20 text-center p-8">
-                <p className="text-[#0A2342]/60">Cadet dashboard coming soon.</p>
+                <p className="text-[#0B2E59]/60">Cadet dashboard coming soon.</p>
               </div>
             </ProtectedRoute>
           }

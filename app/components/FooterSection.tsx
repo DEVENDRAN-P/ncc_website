@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import BrandText from './BrandText';
 
 const QUICK_LINKS = [
   { label: 'Home',         to: '/' },
@@ -27,14 +28,15 @@ export default function FooterSection() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src="/cit-logo.svg" alt="CIT" className="h-9 w-auto" />
-              <span className="text-white font-black text-lg tracking-wider">CIT NCC</span>
+              <img src="/cit-logo.png" alt="CIT" className="h-9 w-auto" />
+              <img src="/ncc-logo-.png" alt="NCC" className="h-9 w-auto" />
+              <BrandText className="text-white font-black text-lg tracking-wider" />
             </div>
             <p className="text-white/50 text-sm leading-relaxed mb-4">
               National Cadet Corps unit at Chennai Institute of Technology — shaping disciplined, patriotic, and capable young leaders since 2001.
             </p>
             <div className="flex items-center gap-1">
-              <span className="text-[#F4B400] text-xs">Unity &amp; Discipline</span>
+              <span className="text-[#D4A017] text-xs">Unity &amp; Discipline</span>
               <span className="text-white/20 mx-1">·</span>
               <span className="text-white/40 text-xs">Est. 2001</span>
             </div>
@@ -45,7 +47,7 @@ export default function FooterSection() {
             <p className="text-white/30 text-xs font-bold tracking-widest uppercase mb-4">Quick Links</p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2">
               {QUICK_LINKS.map((l) => (
-                <Link key={l.label} to={l.to} className="text-white/50 hover:text-[#F4B400] transition-colors duration-200 text-sm">
+                <Link key={l.label} to={l.to} className="text-white/50 hover:text-[#D4A017] transition-colors duration-200 text-sm">
                   {l.label}
                 </Link>
               ))}
@@ -60,7 +62,7 @@ export default function FooterSection() {
                 <a
                   key={s.label}
                   href={s.href}
-                  className="flex items-center gap-3 text-white/50 hover:text-[#F4B400] transition-colors duration-200 text-sm"
+                  className="flex items-center gap-3 text-white/50 hover:text-[#D4A017] transition-colors duration-200 text-sm"
                 >
                   <span>{s.emoji}</span>
                   <span>{s.label}</span>
@@ -70,7 +72,7 @@ export default function FooterSection() {
                 href="https://citchennai.net"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-white/50 hover:text-[#F4B400] transition-colors duration-200 text-sm mt-2"
+                className="flex items-center gap-3 text-white/50 hover:text-[#D4A017] transition-colors duration-200 text-sm mt-2"
               >
                 <span>🌐</span>
                 <span>CIT Official Website</span>

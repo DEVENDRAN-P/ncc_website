@@ -11,18 +11,13 @@ const ACTIVITIES = [
 
 export default function ActivitiesSection() {
   return (
-    <section id="activities" className="py-20 bg-[#F5F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="activities" className="section-padding bg-white">
+      <div className="section-container">
         <div className="text-center mb-12">
-          <p className="text-[#D62828] text-xs font-bold tracking-widest uppercase mb-2">What We Do</p>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#0A2342] mb-3">Training & Activities</h2>
-          <div className="flex justify-center gap-2 items-center mb-4">
-            <div className="h-px w-16 bg-[#F4B400]" />
-            <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-            <div className="h-px w-16 bg-[#F4B400]" />
-          </div>
-          <p className="text-[#0A2342]/60 max-w-xl mx-auto text-sm">
-            From drill and weapon training to community service and adventure camps — NCC at CIT offers a full spectrum of experiences that build character alongside skill.
+          <p className="section-label">What We Do</p>
+          <h2 className="section-title">Training & Activities</h2>
+          <p className="section-subtitle">
+            From drill and weapon training to community service and adventure camps — NCC at CIT offers a full spectrum of experiences.
           </p>
         </div>
 
@@ -30,16 +25,13 @@ export default function ActivitiesSection() {
           {ACTIVITIES.map((a, i) => (
             <div
               key={a.title}
-              className="bg-white rounded-2xl p-6 shadow-sm border border-[#0A2342]/8 hover:shadow-lg hover:-translate-y-1.5 hover:border-[#F4B400]/40 transition-all duration-300 group"
+              className="card p-6 border border-gray-100 group"
             >
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4 transition-transform duration-300 group-hover:scale-110"
-                style={{ background: i % 2 === 0 ? '#0A234215' : '#D6282815' }}
-              >
+              <div className="w-12 h-12 rounded-xl bg-[#0B2E59]/5 flex items-center justify-center text-2xl mb-4 transition-transform duration-300 group-hover:scale-110">
                 {a.icon}
               </div>
-              <h3 className="text-[#0A2342] font-bold text-sm mb-2">{a.title}</h3>
-              <p className="text-[#0A2342]/60 text-xs leading-relaxed">{a.desc}</p>
+              <h3 className="text-[#1F2937] font-bold text-sm mb-2">{a.title}</h3>
+              <p className="text-[#6B7280] text-xs leading-relaxed">{a.desc}</p>
             </div>
           ))}
         </div>

@@ -8,36 +8,35 @@ const ITEMS = [
 ];
 
 const TYPE_COLORS: Record<string, string> = {
-  Enrollment: '#F4B400',
-  Camp: '#2d5a27',
-  Parade: '#D62828',
-  Selection: '#5b3fa6',
-  Outreach: '#1a3a6b',
+  Enrollment: '#D4A017',
+  Camp: '#0B2E59',
+  Parade: '#D32F2F',
+  Selection: '#6B7280',
+  Outreach: '#0B2E59',
 };
 
 export default function AnnouncementsSection() {
   return (
-    <section className="bg-[#0A2342] border-y border-[#F4B400]/20 py-4 overflow-hidden relative">
-      <div className="absolute left-0 top-0 bottom-0 z-10 flex items-center px-4 bg-[#F4B400]">
-        <span className="text-[#0A2342] text-xs font-black tracking-widest uppercase whitespace-nowrap">
+    <section className="bg-[#F8FAFC] py-3 overflow-hidden border-y border-[#0B2E59]/5">
+      <div className="max-w-7xl mx-auto flex items-center gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2 flex-shrink-0 bg-[#D4A017] text-white text-xs font-black tracking-widest uppercase px-3 py-1.5 rounded">
           Notice Board
-        </span>
-      </div>
-      <div className="ml-36 overflow-hidden">
-        <div className="ncc-marquee flex items-center gap-10">
-          {[...ITEMS, ...ITEMS].map((a, i) => (
-            <span key={i} className="flex items-center gap-2 whitespace-nowrap text-sm text-white/80">
-              <span
-                className="px-2 py-0.5 rounded text-xs font-bold text-white flex-shrink-0"
-                style={{ background: TYPE_COLORS[a.type] ?? '#F4B400' }}
-              >
-                {a.type}
+        </div>
+        <div className="overflow-hidden flex-1">
+          <div className="ncc-marquee flex items-center gap-8">
+            {[...ITEMS, ...ITEMS].map((a, i) => (
+              <span key={i} className="flex items-center gap-2 whitespace-nowrap text-sm text-[#1F2937]/80">
+                <span
+                  className="px-2 py-0.5 rounded text-[10px] font-bold text-white flex-shrink-0"
+                  style={{ background: TYPE_COLORS[a.type] ?? '#D4A017' }}
+                >
+                  {a.type}
+                </span>
+                <span className="text-[#D4A017]/60 text-xs font-mono">[{a.date}]</span>
+                <span>{a.text}</span>
               </span>
-              <span className="text-[#F4B400]/70 text-xs font-mono">[{a.date}]</span>
-              <span>{a.text}</span>
-              <span className="text-[#F4B400]/30 mx-4">&#9670;</span>
-            </span>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

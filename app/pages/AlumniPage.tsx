@@ -42,9 +42,9 @@ export default function AlumniPage() {
     try {
       await submitAlumniRegistration(regForm);
       setRegSubmitted(true);
-      toast({ description: '✅ Alumni registration submitted!' });
+      toast({ description: 'Alumni registration submitted!' });
     } catch {
-      toast({ description: '❌ Submission failed. Please try again.' });
+      toast({ description: 'Submission failed. Please try again.' });
     } finally {
       setRegSaving(false);
     }
@@ -53,28 +53,28 @@ export default function AlumniPage() {
   return (
     <>
       {/* Alumni About & Vision */}
-      <section className="py-20 bg-gradient-to-br from-[#0A2342] via-[#0d2e54] to-[#1a3a6b] pt-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-padding bg-white pt-32">
+        <div className="section-container">
           <div className="text-center mb-10">
-            <p className="text-[#F4B400] text-xs font-bold tracking-widest uppercase mb-2">Alumni Network</p>
-            <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">Our Alumni</h2>
-            <div className="flex justify-center gap-2 items-center mb-4">
-              <div className="h-px w-16 bg-[#F4B400]" />
-              <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-              <div className="h-px w-16 bg-[#F4B400]" />
+            <p className="section-label">Alumni Network</p>
+            <h2 className="section-title">Our Alumni</h2>
+            <div className="flex justify-center items-center gap-2 mb-4">
+              <div className="h-px w-16 bg-[#D4A017]/30" />
+              <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+              <div className="h-px w-16 bg-[#D4A017]/30" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-              <h3 className="text-[#F4B400] font-bold text-sm tracking-widest uppercase mb-3">About the Network</h3>
-              <p className="text-white/75 text-sm leading-relaxed">
+            <div className="card p-6 border border-gray-100">
+              <h3 className="text-[#D4A017] font-bold text-sm tracking-widest uppercase mb-3">About the Network</h3>
+              <p className="text-[#6B7280] text-sm leading-relaxed">
                 The CIT NCC Alumni Network is a vibrant community of former cadets who have carried the values of discipline, leadership, and service into diverse fields — defence, technology, academia, civil services, and entrepreneurship. Our alumni continue to inspire and guide current cadets.
               </p>
             </div>
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-              <h3 className="text-[#F4B400] font-bold text-sm tracking-widest uppercase mb-3">Our Vision</h3>
-              <p className="text-white/75 text-sm leading-relaxed">
+            <div className="card p-6 border border-gray-100">
+              <h3 className="text-[#D4A017] font-bold text-sm tracking-widest uppercase mb-3">Our Vision</h3>
+              <p className="text-[#6B7280] text-sm leading-relaxed">
                 To build a lifelong, connected community of NCC alumni that fosters mentorship, professional networking, and continued contribution to the NCC mission of nation-building and youth development.
               </p>
             </div>
@@ -83,14 +83,14 @@ export default function AlumniPage() {
       </section>
 
       {/* Alumni Directory */}
-      <section className="py-20 bg-[#F5F7FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-padding bg-[#F8FAFC]">
+        <div className="section-container">
           <div className="text-center mb-10">
-            <h2 className="text-3xl sm:text-4xl font-black text-[#0A2342] mb-3">Alumni Directory</h2>
-            <div className="flex justify-center gap-2 items-center mb-4">
-              <div className="h-px w-16 bg-[#F4B400]" />
-              <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-              <div className="h-px w-16 bg-[#F4B400]" />
+            <h2 className="section-title">Alumni Directory</h2>
+            <div className="flex justify-center items-center gap-2 mb-4">
+              <div className="h-px w-16 bg-[#D4A017]/30" />
+              <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+              <div className="h-px w-16 bg-[#D4A017]/30" />
             </div>
           </div>
 
@@ -105,64 +105,64 @@ export default function AlumniPage() {
       <EventsSection />
 
       {/* Alumni Registration */}
-      <section className="py-20 bg-[#F5F7FA]">
+      <section className="section-padding bg-[#F8FAFC]">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10">
-            <p className="text-[#D62828] text-xs font-bold tracking-widest uppercase mb-2">Join the Network</p>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#0A2342] mb-3">Alumni Registration</h2>
-            <div className="flex justify-center gap-2 items-center mb-4">
-              <div className="h-px w-16 bg-[#F4B400]" />
-              <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-              <div className="h-px w-16 bg-[#F4B400]" />
+            <p className="section-label">Join the Network</p>
+            <h2 className="section-title">Alumni Registration</h2>
+            <div className="flex justify-center items-center gap-2 mb-4">
+              <div className="h-px w-16 bg-[#D4A017]/30" />
+              <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+              <div className="h-px w-16 bg-[#D4A017]/30" />
             </div>
-            <p className="text-[#0A2342]/60 text-sm">Register to connect with fellow alumni and stay updated on events.</p>
+            <p className="section-subtitle">Register to connect with fellow alumni and stay updated on events.</p>
           </div>
 
           {regSubmitted ? (
-            <div className="bg-white rounded-3xl p-10 shadow-xl border border-[#F4B400]/20 text-center">
+            <div className="card p-10 border border-[#D4A017]/20 text-center">
               <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-              <h3 className="text-xl font-black text-[#0A2342] mb-2">Registration Complete!</h3>
-              <p className="text-[#0A2342]/60 text-sm">Thank you for registering. We'll be in touch soon.</p>
+              <h3 className="text-xl font-black text-[#0B2E59] mb-2">Registration Complete!</h3>
+              <p className="text-[#1F2937]/60 text-sm">Thank you for registering. We'll be in touch soon.</p>
             </div>
           ) : (
-            <form onSubmit={handleAlumniReg} className="bg-white rounded-3xl shadow-md border border-[#0A2342]/8 p-6 sm:p-8 space-y-4">
+            <form onSubmit={handleAlumniReg} className="card p-6 sm:p-8 border border-gray-100 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <Label className="text-[#0A2342]/70 text-sm">Full Name *</Label>
-                  <Input value={regForm.name} onChange={(e) => setRegForm((f) => ({ ...f, name: e.target.value }))} placeholder="Your name" className="border-[#0A2342]/15 focus:border-[#F4B400]" />
+                  <Label className="text-[#1F2937]/70 text-sm">Full Name *</Label>
+                  <Input value={regForm.name} onChange={(e) => setRegForm((f) => ({ ...f, name: e.target.value }))} placeholder="Your name" className="border-gray-200 focus:border-[#D4A017]" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-[#0A2342]/70 text-sm">Batch Year *</Label>
+                  <Label className="text-[#1F2937]/70 text-sm">Batch Year *</Label>
                   <Select value={regForm.batch} onValueChange={(v) => setRegForm((f) => ({ ...f, batch: v }))}>
-                    <SelectTrigger className="border-[#0A2342]/15 focus:border-[#F4B400]"><SelectValue placeholder="Select batch" /></SelectTrigger>
+                    <SelectTrigger className="border-gray-200 focus:border-[#D4A017]"><SelectValue placeholder="Select batch" /></SelectTrigger>
                     <SelectContent>
                       {ALUMNI_BATCHES.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-[#0A2342]/70 text-sm">Department *</Label>
+                  <Label className="text-[#1F2937]/70 text-sm">Department *</Label>
                   <Select value={regForm.dept} onValueChange={(v) => setRegForm((f) => ({ ...f, dept: v }))}>
-                    <SelectTrigger className="border-[#0A2342]/15 focus:border-[#F4B400]"><SelectValue placeholder="Select dept" /></SelectTrigger>
+                    <SelectTrigger className="border-gray-200 focus:border-[#D4A017]"><SelectValue placeholder="Select dept" /></SelectTrigger>
                     <SelectContent>
                       {ALUMNI_DEPTS.map((d) => <SelectItem key={d} value={d}>{d}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-[#0A2342]/70 text-sm">Email *</Label>
-                  <Input type="email" value={regForm.email} onChange={(e) => setRegForm((f) => ({ ...f, email: e.target.value }))} placeholder="your@email.com" className="border-[#0A2342]/15 focus:border-[#F4B400]" />
+                  <Label className="text-[#1F2937]/70 text-sm">Email *</Label>
+                  <Input type="email" value={regForm.email} onChange={(e) => setRegForm((f) => ({ ...f, email: e.target.value }))} placeholder="your@email.com" className="border-gray-200 focus:border-[#D4A017]" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-[#0A2342]/70 text-sm">Phone *</Label>
-                  <Input type="tel" value={regForm.phone} onChange={(e) => setRegForm((f) => ({ ...f, phone: e.target.value }))} placeholder="10-digit number" className="border-[#0A2342]/15 focus:border-[#F4B400]" />
+                  <Label className="text-[#1F2937]/70 text-sm">Phone *</Label>
+                  <Input type="tel" value={regForm.phone} onChange={(e) => setRegForm((f) => ({ ...f, phone: e.target.value }))} placeholder="10-digit number" className="border-gray-200 focus:border-[#D4A017]" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-[#0A2342]/70 text-sm">LinkedIn (optional)</Label>
-                  <Input value={regForm.linkedin} onChange={(e) => setRegForm((f) => ({ ...f, linkedin: e.target.value }))} placeholder="linkedin.com/in/..." className="border-[#0A2342]/15 focus:border-[#F4B400]" />
+                  <Label className="text-[#1F2937]/70 text-sm">LinkedIn (optional)</Label>
+                  <Input value={regForm.linkedin} onChange={(e) => setRegForm((f) => ({ ...f, linkedin: e.target.value }))} placeholder="linkedin.com/in/..." className="border-gray-200 focus:border-[#D4A017]" />
                 </div>
               </div>
-              <Button type="submit" disabled={regSaving} size="lg" className="w-full bg-[#0A2342] hover:bg-[#D62828] text-white font-bold transition-colors disabled:opacity-50">
+              <Button type="submit" disabled={regSaving} size="lg" className="w-full bg-[#0B2E59] hover:bg-[#0B2E59]/90 text-white font-bold transition-colors disabled:opacity-50">
                 {regSaving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
                 {regSaving ? 'Submitting...' : 'Register as Alumni'}
               </Button>
@@ -194,16 +194,16 @@ function AlumniDirectory() {
     <>
       <div className="flex flex-col sm:flex-row gap-3 mb-8 max-w-2xl mx-auto">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0A2342]/40" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B2E59]/40" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search alumni..."
-            className="pl-9 bg-white border-[#0A2342]/15 focus:border-[#F4B400]"
+            className="pl-9 bg-white border-gray-200 focus:border-[#D4A017]"
           />
         </div>
         <Select value={dept} onValueChange={setDept}>
-          <SelectTrigger className="w-full sm:w-44 bg-white border-[#0A2342]/15">
+          <SelectTrigger className="w-full sm:w-44 bg-white border-gray-200">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -211,7 +211,7 @@ function AlumniDirectory() {
           </SelectContent>
         </Select>
         <Select value={batch} onValueChange={setBatch}>
-          <SelectTrigger className="w-full sm:w-32 bg-white border-[#0A2342]/15">
+          <SelectTrigger className="w-full sm:w-32 bg-white border-gray-200">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -221,27 +221,27 @@ function AlumniDirectory() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-16 text-[#0A2342]/40">No alumni found matching your filters.</div>
+        <div className="text-center py-16 text-[#6B7280]">No alumni found matching your filters.</div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {filtered.map((a) => (
             <div
               key={a.name}
-              className="bg-white rounded-2xl p-5 shadow-sm border border-[#0A2342]/8 hover:shadow-lg hover:border-[#F4B400]/40 hover:-translate-y-1 transition-all duration-200"
+              className="card p-5 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
             >
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-12 h-12 rounded-full bg-[#0A2342] flex items-center justify-center text-2xl flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#0B2E59] flex items-center justify-center text-2xl flex-shrink-0">
                   {a.emoji}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[#0A2342] font-bold text-sm truncate">{a.name}</p>
-                  <p className="text-[#0A2342]/50 text-xs">{a.dept} · {a.batch}</p>
+                  <p className="text-[#0B2E59] font-bold text-sm truncate">{a.name}</p>
+                  <p className="text-[#6B7280] text-xs">{a.dept} · {a.batch}</p>
                 </div>
               </div>
-              <p className="text-[#0A2342]/80 text-xs font-semibold mb-1">{a.role}</p>
-              <div className="flex items-start gap-1.5 mt-2 pt-2 border-t border-[#0A2342]/8">
-                <span className="text-[#F4B400] text-xs">🏅</span>
-                <p className="text-[#0A2342]/60 text-xs leading-relaxed">{a.achievement}</p>
+              <p className="text-[#0B2E59]/80 text-xs font-semibold mb-1">{a.role}</p>
+              <div className="flex items-start gap-1.5 mt-2 pt-2 border-t border-gray-100">
+                <span className="text-[#D4A017] text-xs">🏅</span>
+                <p className="text-[#6B7280] text-xs leading-relaxed">{a.achievement}</p>
               </div>
             </div>
           ))}

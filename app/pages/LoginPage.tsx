@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Shield, Mail, Lock, Chrome, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, Chrome, Eye, EyeOff } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/app/context/AuthContext';
+import BrandText from '@/app/components/BrandText';
 
 export default function LoginPage() {
   const { signInWithEmail, signInWithGoogle } = useAuth();
@@ -46,21 +47,26 @@ export default function LoginPage() {
   return (
     <div
       className="min-h-screen flex items-center justify-center px-4"
-      style={{ background: 'linear-gradient(135deg, #0A2342 0%, #0d2e54 40%, #1a3a6b 70%, #0A2342 100%)' }}
+      style={{ background: 'linear-gradient(135deg, #0B2E59 0%, #0f3360 40%, #1e4278 70%, #0B2E59 100%)' }}
     >
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-full bg-[#F4B400] flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <Shield className="w-8 h-8 text-[#0A2342]" />
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center">
+              <img src="/cit-logo.png" alt="CIT" className="w-12 h-12 object-contain" />
+            </div>
+            <div className="w-14 h-14 rounded-full flex items-center justify-center">
+              <img src="/ncc-logo-.png" alt="NCC" className="w-12 h-12 object-contain" />
+            </div>
           </div>
-          <h1 className="text-3xl font-black text-white">CIT NCC</h1>
+          <BrandText className="text-3xl font-black text-white" />
           <p className="text-white/50 text-sm mt-1">Sign in to your account</p>
         </div>
 
         <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 shadow-xl">
           {error && (
-            <div className="bg-[#D62828]/15 border border-[#D62828]/30 rounded-xl px-4 py-3 mb-5">
-              <p className="text-[#D62828] text-sm font-medium">{error}</p>
+            <div className="bg-[#D32F2F]/15 border border-[#D32F2F]/30 rounded-xl px-4 py-3 mb-5">
+              <p className="text-[#D32F2F] text-sm font-medium">{error}</p>
             </div>
           )}
 
@@ -75,7 +81,7 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="w-full bg-white/10 border border-white/20 rounded-xl px-10 py-2.5 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#F4B400] transition-colors"
+                  className="w-full bg-white/10 border border-white/20 rounded-xl px-10 py-2.5 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#D4A017] transition-colors"
                 />
               </div>
             </div>
@@ -90,7 +96,7 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full bg-white/10 border border-white/20 rounded-xl px-10 py-2.5 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#F4B400] transition-colors"
+                  className="w-full bg-white/10 border border-white/20 rounded-xl px-10 py-2.5 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#D4A017] transition-colors"
                 />
                 <button
                   type="button"
@@ -105,7 +111,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#D62828] hover:bg-[#b52020] text-white font-bold text-sm py-2.5 rounded-xl transition-colors disabled:opacity-50 shadow-lg shadow-red-900/30"
+              className="w-full bg-[#D32F2F] hover:bg-[#D32F2F]/90 text-white font-bold text-sm py-2.5 rounded-xl transition-colors disabled:opacity-50 shadow-lg shadow-red-900/30"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
@@ -116,7 +122,7 @@ export default function LoginPage() {
               <div className="w-full border-t border-white/10" />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-[#0A2342] px-4 text-white/30 text-xs">or continue with</span>
+              <span className="bg-[#0B2E59] px-4 text-white/30 text-xs">or continue with</span>
             </div>
           </div>
 

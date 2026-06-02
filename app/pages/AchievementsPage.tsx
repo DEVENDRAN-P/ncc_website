@@ -22,15 +22,15 @@ export default function AchievementsPage() {
       <AchievementsSection />
 
       {/* Awards & Certificates */}
-      <section className="py-20 bg-[#F5F7FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-padding bg-[#F8FAFC]">
+        <div className="section-container">
           <div className="text-center mb-12">
-            <p className="text-[#D62828] text-xs font-bold tracking-widest uppercase mb-2">Recognition</p>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#0A2342] mb-3">Awards & Certificates</h2>
-            <div className="flex justify-center gap-2 items-center mb-4">
-              <div className="h-px w-16 bg-[#F4B400]" />
-              <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-              <div className="h-px w-16 bg-[#F4B400]" />
+            <p className="section-label">Recognition</p>
+            <h2 className="section-title">Awards & Certificates</h2>
+            <div className="flex justify-center items-center gap-2 mb-4">
+              <div className="h-px w-16 bg-[#D4A017]/30" />
+              <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+              <div className="h-px w-16 bg-[#D4A017]/30" />
             </div>
           </div>
 
@@ -38,11 +38,11 @@ export default function AchievementsPage() {
             {AWARDS_LIST.map((a) => (
               <div
                 key={a.title}
-                className="bg-white rounded-2xl p-6 shadow-sm border border-[#0A2342]/8 hover:shadow-lg hover:border-[#F4B400]/40 hover:-translate-y-1 transition-all duration-200"
+                className="card p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
               >
                 <div className="text-4xl mb-3">{a.emoji}</div>
-                <h3 className="text-[#0A2342] font-bold text-base mb-1">{a.title}</h3>
-                <p className="text-[#0A2342]/60 text-sm">{a.desc}</p>
+                <h3 className="text-[#0B2E59] font-bold text-base mb-1">{a.title}</h3>
+                <p className="text-[#6B7280] text-sm">{a.desc}</p>
               </div>
             ))}
           </div>
@@ -50,15 +50,15 @@ export default function AchievementsPage() {
       </section>
 
       {/* Best Cadets */}
-      <section className="py-20 bg-gradient-to-br from-[#0A2342] via-[#0d2e54] to-[#1a3a6b]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-padding bg-white">
+        <div className="section-container">
           <div className="text-center mb-12">
-            <p className="text-[#F4B400] text-xs font-bold tracking-widest uppercase mb-2">Top Performers</p>
-            <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">Best Cadets</h2>
-            <div className="flex justify-center gap-2 items-center mb-4">
-              <div className="h-px w-16 bg-[#F4B400]" />
-              <div className="w-2 h-2 rounded-full bg-[#F4B400]" />
-              <div className="h-px w-16 bg-[#F4B400]" />
+            <p className="section-label">Top Performers</p>
+            <h2 className="section-title">Best Cadets</h2>
+            <div className="flex justify-center items-center gap-2 mb-4">
+              <div className="h-px w-16 bg-[#D4A017]/30" />
+              <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+              <div className="h-px w-16 bg-[#D4A017]/30" />
             </div>
           </div>
 
@@ -66,19 +66,19 @@ export default function AchievementsPage() {
             {BEST_CADETS.map((c) => (
               <div
                 key={c.name}
-                className="rounded-2xl p-6 text-center border border-white/10 hover:border-[#F4B400]/40 hover:-translate-y-1.5 transition-all duration-300 bg-white/5 backdrop-blur-sm"
+                className="card p-6 text-center border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
               >
                 <div className="text-5xl mb-3">{c.emoji}</div>
-                <h3 className="text-white font-bold text-base">{c.name}</h3>
-                <p className="text-[#F4B400] text-xs font-semibold mt-1">{c.achievement}</p>
-                <p className="text-white/40 text-xs mt-1">Batch {c.batch}</p>
+                <h3 className="text-[#0B2E59] font-bold text-base">{c.name}</h3>
+                <p className="text-[#D4A017] text-xs font-semibold mt-1">{c.achievement}</p>
+                <p className="text-[#6B7280] text-xs mt-1">Batch {c.batch}</p>
               </div>
             ))}
           </div>
 
           {/* Competition Results */}
           <div className="mt-16">
-            <h3 className="text-white font-black text-2xl text-center mb-8">Competition Results</h3>
+            <h3 className="text-[#0B2E59] font-black text-2xl text-center mb-8">Competition Results</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
               {[
                 { event: 'State Level Drill Competition', position: '1st Place', year: '2024' },
@@ -86,12 +86,12 @@ export default function AchievementsPage() {
                 { event: 'RDC March Past (State Level)', position: '3rd Place', year: '2025' },
                 { event: 'Best NCC Unit Award', position: 'Won', year: '2024' },
               ].map((r) => (
-                <div key={r.event} className="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-5 py-4 hover:border-[#F4B400]/40 transition-all duration-200">
+                <div key={r.event} className="flex items-center justify-between bg-white border border-gray-100 rounded-xl px-5 py-4 hover:shadow-md transition-all duration-200">
                   <div>
-                    <p className="text-white font-semibold text-sm">{r.event}</p>
-                    <p className="text-white/40 text-xs mt-0.5">{r.year}</p>
+                    <p className="text-[#0B2E59] font-semibold text-sm">{r.event}</p>
+                    <p className="text-[#6B7280] text-xs mt-0.5">{r.year}</p>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4B400] text-[#0A2342]">{r.position}</span>
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#D4A017] text-white">{r.position}</span>
                 </div>
               ))}
             </div>
