@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import '@/index.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
+import CITNCCLoader from '@/app/components/CITNCCLoader';
 import Navbar from '@/app/components/Navbar';
 import FooterSection from '@/app/components/FooterSection';
 import ProtectedRoute from '@/app/components/ProtectedRoute';
@@ -35,10 +36,14 @@ function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const [showLoader, setShowLoader] = useState(true);
+
   return (
-    <BrowserRouter>
-      <Toaster />
-      <Routes>
+    <>
+      {showLoader && <CITNCCLoader onComplete={() => setShowLoader(false)} />}
+      <BrowserRouter>
+        <Toaster />
+        <Routes>
         <Route path="/" element={<Layout><HomePage /></Layout>} />
         <Route path="/about" element={<Layout><AboutNccPage /></Layout>} />
         <Route path="/activities" element={<Layout><ActivitiesPage /></Layout>} />
@@ -83,6 +88,7 @@ export default function App() {
           }
         />
       </Routes>
-    </BrowserRouter>
+      </BrowserRouter>
+    </>
   );
 }
